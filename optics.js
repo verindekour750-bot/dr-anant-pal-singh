@@ -1,5 +1,5 @@
 // Optical-illusion backgrounds drawn with plain canvas 2D, so they work on every device.
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; // animate on every device, including phones with Reduce Motion on
 // phones and tablets: fewer pixels and half the frame rate, so scrolling stays smooth
 const lite = matchMedia('(hover: none), (max-width: 700px)').matches;
 

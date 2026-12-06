@@ -1,6 +1,6 @@
 {
 const CLINIC={wa:'',phone:''};// add the clinic's WhatsApp (e.g. 9198XXXXXXXX) and phone before launch
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=false; // animate on every device, including phones with Reduce Motion on
 const page=document.body.dataset.page||'';
 const links=[['index.html','Home','home'],['about.html','About','about'],['services.html','Treatments','services'],['clinic.html','Clinic','clinic'],['guides.html','Dental guides','guides'],['reviews.html','Reviews','reviews'],['contact.html','Contact','contact']];
 const svc=[['checkups-cleaning.html','Checkups, cleaning and fillings'],['root-canal.html','Root canal treatment'],['implants-dentures.html','Implants and dentures'],['smile-design.html','Crowns, whitening and smile design'],['oral-surgery.html','Extractions and oral surgery'],['treatments-a-z.html','All treatments, A to Z']];
