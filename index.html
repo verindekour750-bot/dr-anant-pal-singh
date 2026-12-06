@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Anant Pal Singh, Medicare Clinic Juhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Playfair+Display:ital,wght@0,500..900;1,400..900&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.folio{position:absolute;top:28px;right:max(5vw,18px);z-index:2;display:inline-flex;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+/* the cover: the same composition on every screen */
+.cover{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#040705;color:#f3f0e8;--accent:#3ddc84;--mb:230px;--mt:88px}
+.cover .poster{position:absolute;inset:0;background:url(halftone.webp) center/cover;z-index:0}
+.cover #ht{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.cover .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,5,.86),rgba(4,7,5,.3) 30%,rgba(4,7,5,0) 46%,rgba(4,7,5,0) 62%,rgba(4,7,5,.9)),linear-gradient(90deg,rgba(4,7,5,.8),rgba(4,7,5,0) 32%,rgba(4,7,5,0) 68%,rgba(4,7,5,.8))}
+.mast{position:absolute;left:0;right:0;top:var(--mt);z-index:4;margin:0;padding:0 4vw;display:flex;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:0 .22em;white-space:nowrap;text-align:center;font:800 var(--ms,8vw)/1 var(--name);letter-spacing:-.025em;color:#f3f0e8;pointer-events:none;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.mast .w{display:inline-block;flex:none;opacity:0;translate:0 40%;transition:translate 1.2s var(--ease),opacity .9s;transition-delay:calc(var(--i,0) * 90ms + .15s)}
+.mast em.w{font-style:italic;font-weight:700;padding-right:.05em}
+.cover.on .mast .w{opacity:1;translate:0 0}
+.star{position:absolute;z-index:3;left:50%;top:var(--mb);bottom:0;margin:0;transform:translateX(-50%)}
+.star img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.65));translate:0 50px;opacity:0;transition:translate 1.6s var(--ease) .45s,opacity 1.3s .45s}.cover.on .star img{translate:0 0;opacity:1}
+.lines{position:absolute;z-index:5;display:grid;gap:22px;max-width:300px}
+.lines.left{left:max(4vw,18px);bottom:clamp(28px,6vh,70px)}.lines.right{right:max(4vw,18px);bottom:clamp(140px,21vh,210px);text-align:right;justify-items:end}
+.cl{display:block;margin:0;text-decoration:none;font:600 12.5px/1.45 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.95)}
+.cl b{display:block;font:750 clamp(22px,2vw,30px)/1.02 var(--serif);font-stretch:82%;letter-spacing:0;text-transform:uppercase;margin-bottom:4px;transition:color .3s}
+.cl i{display:block;font:italic 500 clamp(19px,1.6vw,24px)/1.15 var(--it);letter-spacing:0;text-transform:none;color:#f3f0e8}
+a.cl:hover b{color:var(--green)}
+.cl.issue>span{display:inline-flex;align-items:center;color:#f3f0e8;background:rgba(4,7,5,.82);padding:6px 9px;text-shadow:none}.cl.issue>span .sep{background:var(--green);opacity:1}
+.cl.issue b{font:italic 500 clamp(30px,3vw,46px)/1 var(--it);text-transform:none;margin:8px 0 0}
+.cl.rate b{font:800 clamp(56px,5.6vw,92px)/.85 var(--serif);font-stretch:76%;letter-spacing:-.02em}
+.cl.rate .st{display:block;color:var(--green);letter-spacing:.18em;margin:8px 0 2px}
+.cover .lnk{color:#f3f0e8}
+.barcode{position:absolute;z-index:5;right:max(4vw,18px);bottom:clamp(28px,6vh,70px);background:#f3f0e8;color:#0a0a0a;padding:10px 12px 8px;display:grid;gap:5px;justify-items:center}
+.barcode svg{width:124px;height:40px;display:block}.barcode span{display:inline-flex;align-items:center;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+@media(max-height:760px) and (min-width:701px){.lines .dk{display:none}.lines.right{bottom:clamp(120px,19vh,170px)}}
+@media(max-width:700px){.cover{--mt:78px}.lines .dk{display:none}.lines.left{left:18px;right:118px;bottom:22px;max-width:none;gap:14px}.lines.right{right:16px;bottom:auto;top:calc(var(--mb) + 10px);gap:10px}
+.cl.rate b{font-size:46px}.cl.rate{font-size:10.5px;line-height:1.35}.cl.issue b{font-size:31px}.cover .row .btn{min-height:48px;padding:0 20px}
+.barcode{right:16px;bottom:22px;padding:7px 9px 6px}.barcode svg{width:84px;height:28px}.barcode span{font-size:9px}
+.cover .veil{background:linear-gradient(180deg,rgba(4,7,5,.86),rgba(4,7,5,.25) 28%,rgba(4,7,5,0) 40%,rgba(4,7,5,0) 55%,rgba(4,7,5,.95) 88%)}}
+/* say aah: the mouth opens, the voice wave rises, then it calms */
+.bite{position:relative;height:240vh;background:#fff}
+.bite .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:#fff;color:#f3f0e8}
+.bite .mouth{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 62% 56% at 50% 47%,#2d2826 0%,#141111 52%,#060505 100%);clip-path:ellipse(var(--rx,0px) var(--ry,0px) at 50% 50%)}
+.bite .mouth::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 24% at 50% 44%,rgba(243,240,232,.1),transparent 70%)}
+.bite .lip{position:absolute;left:50%;z-index:2;width:min(94vw,1000px);max-width:none;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 15%,#000 85%,transparent 97%);mask-image:linear-gradient(90deg,transparent 3%,#000 15%,#000 85%,transparent 97%);will-change:transform}
+.bite .up{bottom:50%;transform:translate(-50%,calc(12px - var(--sep,0px)))}
+.bite .lo{top:50%;transform:translate(-50%,calc(var(--sep,0px) - 12px))}
+.bite .mid{position:relative;z-index:3;text-align:center;max-width:820px;padding:0 20px;display:grid;justify-items:center;pointer-events:none}
+.aah{margin:0;font:italic 500 clamp(54px,9vw,130px)/1 var(--it);letter-spacing:-.02em;color:#f3f0e8;white-space:nowrap;opacity:var(--t,0);transform:scale(calc(.9 + var(--t,0) * .1))}
+.aah .x{display:inline-block;max-width:0;opacity:0;transform:translateY(35%) scale(.3);transition:max-width .35s var(--ease),opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.aah .x.on{max-width:.7em;opacity:1;transform:none}
+.wave{display:block;width:min(64vw,520px);height:64px;margin:14px 0 12px;opacity:var(--t,0);overflow:visible}
+.wave path{fill:none;stroke:#f3f0e8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.relax{margin:0;padding-left:.4em;font:600 13.5px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:#f3f0e8;opacity:calc(var(--rl,0) * .9);transform:translateY(calc((1 - var(--rl,0)) * 14px))}
+@media (prefers-reduced-motion:reduce){.bite{height:auto;--o:1;--t:1;--rl:1}.bite .stick{position:relative}.aah .x{max-width:.7em;opacity:1;transform:none}}
+.dropcap::first-letter{float:left;font:800 5em/.8 var(--serif);font-stretch:80%;margin:.05em .1em 0 0;color:var(--accent)}
+/* inside a tooth */
+.ana{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ana .fig{position:relative;overflow:hidden;aspect-ratio:828/1196;max-height:760px;margin:0 auto}
+.ana .fig img{width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:1px solid #f3f0e8;background:rgba(4,7,5,.72);color:#f3f0e8;font:italic 600 21px var(--it);cursor:pointer;animation:ring 2.4s infinite;transition:background .3s,color .3s,transform .4s var(--ease)}
+.hs[aria-pressed=true]{background:var(--green);color:#0a0a0a;border-color:var(--green);transform:translate(-50%,-50%) scale(1.12)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(43,212,110,.6)}70%{box-shadow:0 0 0 16px rgba(43,212,110,0)}100%{box-shadow:0 0 0 0 rgba(43,212,110,0)}}
+.layer{min-height:330px}.layer h3{font-size:clamp(34px,3.8vw,54px);margin:10px 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.tabs button{min-height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f3f0e8;font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.tabs button b{font:italic 600 17px/1 var(--it);color:var(--green);margin-right:8px;letter-spacing:0}.tabs button[aria-pressed=true]{background:#f3f0e8;color:#0a0a0a}.tabs button[aria-pressed=true] b{color:#0c7a3d}
+@media(max-width:860px){.ana{grid-template-columns:minmax(0,1fr)}.ana .fig{max-width:420px}}
+/* numbers: a compact strip */
+#numbers{padding-block:clamp(66px,6vw,92px) clamp(44px,5vw,80px)}
+/* archive */
+.outline{position:absolute;inset:auto 0 -4% 0;text-align:center;font:800 clamp(110px,17vw,260px)/1 var(--serif);font-stretch:78%;color:transparent;-webkit-text-stroke:1.5px rgba(10,10,10,.3);letter-spacing:-.03em}
+/* a smile, assembled */
+.chomp{position:relative;height:260vh;background:#060505}
+.chomp .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding-top:70px;background:radial-gradient(ellipse 58% 52% at 50% 50%,#2a2624 0%,#100e0e 58%,#050505 100%)}
+.chomp .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 30% at 50% 50%,rgba(243,240,232,calc(var(--fl,0) * .22)),transparent 70%)}
+.chomp .jaws{position:relative;--gap:120px}
+.chomp .jaw{position:absolute;left:0;top:50%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}
+.chomp .jaw::before{content:"";position:absolute;inset:0;background:var(--m) 0 0/100% 100% no-repeat;opacity:0}.chomp .jaw.whole::before{opacity:1}.chomp .jaw.whole .sl{visibility:hidden}
+.chomp .jaw.up{z-index:2;transform:translateY(calc(-100% - var(--gap) / 2))}.chomp .jaw.lo{z-index:1;transform:translateY(calc(var(--gap) / 2))}
+.chomp .sl{position:absolute;top:0;height:100%;background-repeat:no-repeat;will-change:transform,opacity}
+.chomp .gl{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%) 140% 0/260% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+.chomp.shine .gl{opacity:1;animation:gloss 2.6s ease-in-out infinite}
+@keyframes gloss{0%{background-position:140% 0}55%,100%{background-position:-40% 0}}
+.chomp .sparks{position:absolute;inset:0;pointer-events:none}
+.chomp .stage>.folio{color:#f3f0e8;top:calc(70px + 22px)}
+.c-col{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,32px);width:100%}
+.c-top{display:grid;place-items:center;min-height:clamp(46px,7vh,76px);width:100%;padding:0 20px;text-align:center}.c-top>*{grid-area:1/1;margin:0}
+.c-a{font:600 clamp(28px,3.6vw,50px)/1.1 var(--serif);font-stretch:84%;letter-spacing:-.02em;color:#f3f0e8;opacity:calc(var(--ct,0) * (1 - var(--cs,0)));transform:translateY(calc((1 - var(--ct,0)) * 20px))}
+.c-a em{font-family:var(--it);font-style:italic;font-weight:500;font-stretch:100%;color:#3ddc84}
+.c-b{display:grid;place-items:center}.c-b span{grid-area:1/1;font:italic 600 clamp(44px,5.6vw,80px)/1 var(--it);color:#3ddc84;opacity:0;transform:scale(.55);transition:opacity .25s,transform .55s cubic-bezier(.3,1.6,.5,1)}.c-b span.on{opacity:1;transform:none}
+.c-end{display:grid;justify-items:center;gap:14px;padding:0 22px;text-align:center;color:#f3f0e8;opacity:var(--ce,0);transform:translateY(calc((1 - var(--ce,0)) * 16px))}
+.c-end p{margin:0;max-width:560px;font:400 clamp(16.5px,1.4vw,19px)/1.5 var(--sans);color:#d9d6ce}
+.c-end p em{font-family:var(--it);font-style:italic;font-weight:500;color:#f3f0e8;font-size:1.1em}
+.c-end .lnk{color:#3ddc84}
+@media(max-width:700px){.chomp .stage{padding-bottom:70px}.chomp .stage>.folio{top:calc(64px + 14px)}}
+.chomp .sparks i{position:absolute;width:26px;height:26px;background:#f3f0e8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;transform:scale(0)}
+.chomp .sparks i:nth-child(1){left:30%;top:36%}.chomp .sparks i:nth-child(2){left:64%;top:33%;width:18px;height:18px}.chomp .sparks i:nth-child(3){left:72%;top:58%;width:30px;height:30px}.chomp .sparks i:nth-child(4){left:24%;top:62%;width:16px;height:16px}.chomp .sparks i:nth-child(5){left:50%;top:26%;width:20px;height:20px}
+.chomp.shine .sparks i{animation:twinkle 2.2s ease-in-out infinite}.chomp .sparks i:nth-child(2){animation-delay:.35s}.chomp .sparks i:nth-child(3){animation-delay:.7s}.chomp .sparks i:nth-child(4){animation-delay:1.05s}.chomp .sparks i:nth-child(5){animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@media(max-width:700px){.chomp .sparks i:nth-child(1){left:12%;top:38%}.chomp .sparks i:nth-child(3){left:80%;top:59%}.chomp .sparks i:nth-child(4){left:14%;top:60%}}
+/* before after */
+.ba{position:relative;overflow:hidden;aspect-ratio:2/1;background:#000;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .b{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;pointer-events:none}.ba .h::after{content:"Drag";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 14px;background:#f3f0e8;color:#0a0a0a;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;top:16px;padding:8px 12px;background:#0a0a0a;color:#f3f0e8;font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:600px){.ba{aspect-ratio:4/3}}
+/* the list */
+.tix{border-top:1px solid rgba(255,255,255,.16)}
+.tix a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16);text-decoration:none;transition:padding .5s var(--ease),color .4s}
+.tix a:hover{padding-left:18px;color:var(--green)}
+.tix b{font:italic 600 24px var(--it);color:var(--green)}.tix span{font:700 clamp(28px,3.8vw,54px)/1.05 var(--serif);font-stretch:82%;letter-spacing:-.02em}.tix i{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#bcb9b2;text-align:right}
+@media(max-width:700px){.tix a{grid-template-columns:40px minmax(0,1fr)}.tix i{display:none}}
+#peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/3;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transform:scale(.8);transition:opacity .35s,transform .45s var(--ease);background:#fff;border:1px solid #0a0a0a}
+#peek.on{opacity:1;transform:scale(1)}#peek img{width:100%;height:100%;object-fit:cover}
+/* breathe: a slim band, a gentle hand */
+.optic{position:relative;height:clamp(220px,32vh,300px);overflow:hidden;background:#f3f0e8}
+.optic canvas{position:absolute;inset:0;width:100%;height:100%}
+.optic::before,.optic::after{content:"";position:absolute;left:0;right:0;height:50px;z-index:1;pointer-events:none}.optic::before{top:0;background:linear-gradient(#040705,transparent)}.optic::after{bottom:0;background:linear-gradient(transparent,#040705)}
+.optic .say{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;background:var(--green);color:#0a0a0a;border:1px solid #0a0a0a;font:750 clamp(22px,2.5vw,34px)/1 var(--serif);font-stretch:84%;letter-spacing:-.01em;padding:14px 26px 16px;white-space:nowrap;box-shadow:8px 8px 0 #0a0a0a;animation:breathe 6s ease-in-out infinite}
+.optic .say em{font:italic 600 1.08em/1 var(--it);color:#0a0a0a}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.optic .glove{position:absolute;z-index:2;right:-1%;top:50%;translate:0 -42%;width:min(27vw,330px);transform:translateX(calc((1 - var(--g,1)) * 70%)) rotate(calc((1 - var(--g,1)) * -8deg));filter:drop-shadow(0 16px 26px rgba(0,0,0,.4))}
+@media(max-width:700px){.optic .say{left:40%}.optic .glove{width:44vw;translate:0 -20%}}
+/* regulars */
+.big48{font:800 clamp(120px,15vw,230px)/.8 var(--serif);font-stretch:76%;letter-spacing:-.04em;display:block}
+/* reservations: a dark spread with a slow tunnel, a paper form */
+.book{overflow:hidden}
+.book::before{content:"";position:absolute;inset:-10%;background:url(wormhole.webp) center/cover;opacity:.4;animation:tunnel 24s ease-in-out infinite alternate;pointer-events:none}
+.book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,5,.95),rgba(4,7,5,.62) 55%,rgba(4,7,5,.35));pointer-events:none}
+.book>.wrap{position:relative;z-index:1}.book .folio{z-index:2}
+@keyframes tunnel{from{transform:scale(1)}to{transform:scale(1.3)}}
+/* questions: a paper card on an optical frame */
+.qa{background:#0a0a0a url(contour.webp) 0 0/440px}
+@media(hover:hover){.qa{animation:drift 90s linear infinite}}
+@keyframes drift{to{background-position:440px 440px}}
+.qa .folio{background:#f3f0e8;color:#0a0a0a;padding:7px 10px;opacity:1}
+.qa-card{--ink:#0a0a0a;--soft:#46433d;--line:#cfc8ba;--accent:#0c7a3d;background:var(--paper);color:#0a0a0a;border:1px solid #0a0a0a;padding:clamp(26px,4vw,60px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);align-items:start;box-shadow:12px 12px 0 var(--green)}
+.qa-t{font:800 clamp(84px,10vw,160px)/.82 var(--serif);font-stretch:76%;letter-spacing:-.035em;margin:0 0 20px}
+.qa-t em{display:inline-block;font:italic 600 .8em/1 var(--it);color:var(--accent);margin:0 .07em 0 .05em}
+@media(max-width:900px){.qa-card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.qa-card{box-shadow:8px 8px 0 var(--green)}}
+/* map */
+.mapsk{position:relative;overflow:hidden;min-height:420px;background:#e9e5dc;border:1px solid var(--line)}.mapsk svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%)}.pin i{display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;background:#0c7a3d;transform:rotate(-45deg);box-shadow:0 0 0 10px rgba(12,122,61,.18)}
+.pin span{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:#0a0a0a;color:#f3f0e8;padding:8px 12px;font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+</style>
+</head>
+<body data-page="home">
+
+<!-- the cover -->
+<header class="cover" id="hero">
+  <div class="poster" aria-hidden="true"></div>
+  <canvas id="ht" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <h1 class="mast" aria-label="Dr Anant Pal Singh"><span class="w" style="--i:0" aria-hidden="true">Dr</span><span class="w" style="--i:1" aria-hidden="true">Anant</span><span class="w" style="--i:2" aria-hidden="true">Pal</span><em class="w" style="--i:3" aria-hidden="true">Singh</em></h1>
+  <figure class="star"><img src="doctor.webp" alt="Dr Anant Pal Singh, arms folded, in a light blue shirt and white turban" width="853" height="1150"></figure>
+  <div class="lines left">
+    <p class="cl issue"><span>Issue 34<i class="sep"></i>December 2026</span><b>The Smile Issue</b></p>
+    <div class="row"><a class="btn red" href="#book">Book a visit <span class="ar"></span></a><a class="lnk" href="#say">Read the issue</a></div>
+  </div>
+  <div class="lines right">
+    <p class="cl rate"><b>4.8</b><span class="st" aria-hidden="true">★★★★★</span>515 patient ratings</p>
+  </div>
+  <div class="barcode" aria-hidden="true"><svg id="bars" viewBox="0 0 124 42" preserveAspectRatio="none"></svg><span>Since 1992<i class="sep"></i>Juhu</span></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>The Smile Issue</span><span>issue 34</span><span>Juhu Mumbai</span><span>since 1992</span><span>Medicare Clinic</span><span>say aah</span><span>The Smile Issue</span><span>issue 34</span><span>Juhu Mumbai</span><span>since 1992</span><span>Medicare Clinic</span><span>say aah</span></div></div>
+
+<!-- 03 say aah -->
+<section class="bite" id="say" aria-label="Say aah, then relax">
+  <div class="stick">
+    <div class="mouth" aria-hidden="true"></div>
+    <img class="lip up" src="lips-top.webp" alt="" aria-hidden="true">
+    <div class="mid">
+      <h2 class="aah" aria-label="Say aah"><span aria-hidden="true">Say a<span class="x">a</span><span class="x">a</span><span class="x">a</span><span class="x">a</span><span class="x">a</span>h</span></h2>
+      <svg class="wave" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L600 40"/></svg>
+      <p class="relax">then relax</p>
+    </div>
+    <img class="lip lo" src="lips-bottom.webp" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<!-- 07 from the clinic -->
+<section class="band marble" id="letter"><span class="folio">Page 07<i class="sep"></i>From the clinic</span><div class="wrap split">
+  <div>
+    <span class="kick">From the clinic</span>
+    <h2 class="sw">One dentist, one address, <em>three generations of smiles</em></h2>
+    <p class="lede rv dropcap" style="margin-top:28px">Medicare Clinic opened on Juhu Church Road in 1992. Patients who first came as young adults now bring their children and their parents. They describe Dr Singh as compassionate, patient and attentive, and many have seen him for years.</p>
+    <a class="lnk rv" href="about.html">Read his story</a>
+  </div>
+  <figure class="rv" style="margin:0"><div class="plate wipe" style="aspect-ratio:4/5;background:#fff;max-height:680px"><img src="molar-etch.webp" alt="Engraved illustration of a molar tooth" loading="lazy" style="object-fit:contain;padding:8%"></div><figcaption class="cap" style="margin-top:12px;display:flex;align-items:center">Figure 2<i class="sep"></i>The molar, engraved</figcaption></figure>
+</div></section>
+
+<!-- 11 inside a tooth -->
+<section class="band dark" id="anatomy" data-cine><span class="folio">Page 11<i class="sep"></i>Anatomy</span><div class="wrap">
+  <span class="kick">Inside a tooth</span>
+  <h2 class="sw" style="max-width:860px;margin-bottom:44px">An anatomy lesson, <em>in four layers</em></h2>
+  <div class="ana">
+    <div class="fig rv"><img src="cutaway.webp" alt="Cross section illustration of a molar showing enamel, the pulp with nerves and vessels, gums and jaw bone" loading="lazy">
+      <button class="hs" style="left:52%;top:13%" aria-label="Enamel and crown">1</button>
+      <button class="hs" style="left:50%;top:36%" aria-label="Pulp and nerve">2</button>
+      <button class="hs" style="left:10%;top:47%" aria-label="Gums">3</button>
+      <button class="hs" style="left:40%;top:78%" aria-label="Roots and bone">4</button>
+    </div>
+    <div><div class="tabs" id="tabs" role="group" aria-label="Tooth layers"></div><div class="layer" id="layer" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
+<!-- 16 numbers -->
+<section class="band greenblock" id="numbers" data-cine><span class="folio">Page 16<i class="sep"></i>By the numbers</span><div class="wrap g4">
+  <div class="stat rv"><b data-n="1992" data-from="1940">1992</b><span>Medicare Clinic opens</span></div>
+  <div class="stat rv"><b data-n="34">34</b><span>Years on Juhu Church Road</span></div>
+  <div class="stat rv"><b data-n="4.8" data-d="1">4.8</b><span>Average patient rating</span></div>
+  <div class="stat rv"><b data-n="515">515</b><span>Ratings on Justdial</span></div>
+</div></section>
+
+<!-- 19 archive -->
+<section class="band plaster" id="archive" style="overflow:hidden"><span class="folio">Page 19<i class="sep"></i>The archive</span><div class="wrap split">
+  <div>
+    <span class="kick">The archive</span>
+    <h2 class="sw">Dentistry has changed, <em>the care hasn't</em></h2>
+    <p class="lede rv" style="margin-top:24px">The chairs, the tools and the materials have changed many times since 1992. What patients come back for has stayed the same: a dentist who takes his time, explains honestly, and treats them like family.</p>
+    <div class="row rv"><a class="btn red" href="about.html">His story <span class="ar"></span></a><a class="btn ghost" href="clinic.html">The clinic</a></div>
+  </div>
+  <div class="rv" style="position:relative"><b class="outline" aria-hidden="true">1992</b><img src="chair.webp" alt="Engraving of an antique dental chair" loading="lazy" data-speed=".05" style="position:relative;width:100%"></div>
+</div></section>
+
+<!-- 21 restored: broken pieces come back together, then the jaws bite, chew and smile -->
+<section class="chomp" id="chomp" aria-label="Restored">
+  <div class="stage">
+    <span class="folio">Page 21<i class="sep"></i>Restored</span>
+    <div class="c-col">
+      <div class="c-top"><p class="c-a">Every piece, <em>back in place</em></p><p class="c-b" aria-hidden="true"><span>Bite</span><span>Chew</span><span>Smile</span></p></div>
+      <div class="jaws" aria-hidden="true"><div class="jaw lo"><b class="gl"></b></div><div class="jaw up"><b class="gl"></b></div></div>
+      <div class="c-end"><p>Fillings, crowns, dentures and implants, made so you can <em>bite, chew and smile again</em></p><a class="lnk" href="implants-dentures.html">Dentures and implants</a></div>
+    </div>
+    <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 23 smile design -->
+<section class="band" id="smile"><span class="folio">Page 23<i class="sep"></i>Smile design</span><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px"><div><span class="kick">Smile design</span><h2 class="sw" style="max-width:760px">Before, after, <em>and the drag in between</em></h2></div><a class="lnk rv" href="smile-design.html">Crowns and smile design</a></div>
+  <div class="ba rv" id="ba"><img src="after.webp" alt="Even, white front teeth after veneers"><img class="b" src="before.webp" alt="Discoloured, uneven front teeth before treatment"><span class="lb" style="left:16px">Before</span><span class="lb" style="right:16px">After</span><div class="h"></div><input type="range" min="0" max="100" value="50" aria-label="Before and after comparison"></div>
+</div></section>
+
+<!-- 27 fitted -->
+<section class="band paper" id="fitted"><span class="folio">Page 27<i class="sep"></i>Fitted</span><div class="wrap split">
+  <figure class="rv" style="margin:0"><div class="plate wipe tilt" style="aspect-ratio:1/1;background:#fff;transition:transform .5s var(--ease)"><img src="dentures.webp" alt="A full set of upper and lower dentures" loading="lazy" style="object-fit:contain;padding:6%"></div><figcaption class="cap" style="margin-top:12px;display:flex;align-items:center">Figure 3<i class="sep"></i>A full set, made to measure</figcaption></figure>
+  <div>
+    <span class="kick">Dentures and implants</span>
+    <h2 class="sw">Teeth that fit your face, <em>not just your mouth</em></h2>
+    <p class="lede rv" style="margin-top:24px">Full and partial dentures, fixed bridges and implants, planned around how you bite, speak and smile. Every set starts with an accurate impression and is adjusted until it feels like yours.</p>
+    <a class="btn red rv" href="implants-dentures.html">Dentures and implants <span class="ar"></span></a>
+  </div>
+</div></section>
+
+<!-- 29 the edit -->
+<section class="edit" id="edit" aria-label="The Edit: twelve studies of the mouth">
+  <div class="pinbox">
+    <div class="head"><div><span class="kick">Page 29<i class="sep"></i>Portfolio</span><h2><em>The</em> Edit</h2></div></div>
+    <div class="track">
+      <figure><div class="im white"><img src="molar-etch.webp" alt="Engraved molar" loading="lazy"></div><figcaption><b>01</b><span>The molar, engraved</span></figcaption></figure>
+      <figure><div class="im"><img src="cutaway.webp" alt="Cross section of a molar" loading="lazy"></div><figcaption><b>02</b><span>Cross section</span></figcaption></figure>
+      <figure><div class="im white"><img src="mold.webp" alt="Dental impression of an upper jaw" loading="lazy"></div><figcaption><b>03</b><span>The impression</span></figcaption></figure>
+      <figure><div class="im white"><img src="dentures.webp" alt="A full set of dentures" loading="lazy"></div><figcaption><b>04</b><span>A full set</span></figcaption></figure>
+      <figure><div class="im" style="background:#0a0a0a url(checker.webp) center/cover"><img src="molar-cut.webp" alt="White 3D molar" loading="lazy" style="object-fit:contain;padding:14%"></div><figcaption><b>05</b><span>The first molar</span></figcaption></figure>
+      <figure><div class="im white" style="background:#f3f0e8"><img src="chair.webp" alt="Engraving of an antique dental chair" loading="lazy"></div><figcaption><b>06</b><span>The chair, archive</span></figcaption></figure>
+      <figure><div class="im white"><img src="syringe.webp" alt="Dental anaesthetic syringe" loading="lazy"></div><figcaption><b>07</b><span>Anaesthetic</span></figcaption></figure>
+      <figure><div class="im"><img src="stipple.webp" alt="Engraved hands holding light" loading="lazy"></div><figcaption><b>08</b><span>Care</span></figcaption></figure>
+      <figure><div class="im"><img src="tools.webp" alt="Dental mirror and probes in a coat pocket" loading="lazy"></div><figcaption><b>09</b><span>Tools of the trade</span></figcaption></figure>
+      <figure><div class="im white"><img src="suture.webp" alt="Gloved hands placing a stitch" loading="lazy"></div><figcaption><b>10</b><span>Stitches</span></figcaption></figure>
+      <figure><div class="im"><img src="veneers.webp" alt="Front teeth before and after veneers" loading="lazy"></div><figcaption><b>11</b><span>Veneers</span></figcaption></figure>
+      <figure><div class="im"><img src="smile.webp" alt="A close up smile" loading="lazy"></div><figcaption><b>12</b><span>The smile</span></figcaption></figure>
+    </div>
+    <div class="bar2" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- 31 the list -->
+<section class="band dark" id="list" data-cine><span class="folio">Page 31<i class="sep"></i>The list</span><div class="wrap">
+  <span class="kick">The list</span>
+  <h2 class="sw" style="margin-bottom:38px">Everything <em>he treats</em></h2>
+  <nav class="tix rv" id="tix" aria-label="Treatments">
+    <a href="checkups-cleaning.html" data-img="smile.webp"><b>01</b><span>Checkups and cleaning</span><i>Every six months</i></a>
+    <a href="checkups-cleaning.html" data-img="tools.webp"><b>02</b><span>Fillings</span><i>Tooth coloured</i></a>
+    <a href="root-canal.html" data-img="cutaway.webp"><b>03</b><span>Root canal treatment</span><i>Save the tooth</i></a>
+    <a href="smile-design.html" data-img="after.webp"><b>04</b><span>Crowns and bridges</span><i>Ceramic</i></a>
+    <a href="implants-dentures.html" data-img="dentures.webp"><b>05</b><span>Dentures</span><i>Full and partial</i></a>
+    <a href="implants-dentures.html" data-img="molar3d.webp"><b>06</b><span>Implants</span><i>Fixed teeth</i></a>
+    <a href="smile-design.html" data-img="smileman.webp"><b>07</b><span>Teeth whitening</span><i>Brighter smile</i></a>
+    <a href="oral-surgery.html" data-img="syringe.webp"><b>08</b><span>Extractions and wisdom teeth</span><i>Gentle, numbed</i></a>
+  </nav>
+  <a class="btn red rv" href="treatments-a-z.html" style="margin-top:34px">All treatments, A to Z <span class="ar"></span></a>
+</div></section>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+
+<!-- 36 wellness -->
+<section class="optic" id="breathe" aria-label="Nervous? Breathe"><canvas id="str" aria-hidden="true"></canvas><div class="say">Nervous? <em>Breathe</em></div><img class="glove" src="glove.webp" alt="" aria-hidden="true"></section>
+<section class="band dark"><span class="folio">Page 36<i class="sep"></i>Wellness</span><div class="wrap split">
+  <figure class="rv" style="margin:0"><div class="plate wipe" style="aspect-ratio:944/833"><img src="stipple.webp" alt="Engraved illustration of two hands gently holding a glowing sphere" loading="lazy"></div><figcaption class="cap" style="margin-top:12px;display:flex;align-items:center;color:#bcb9b2">Figure 4<i class="sep"></i>Care, illustrated</figcaption></figure>
+  <div>
+    <span class="kick">For nervous patients</span>
+    <h2 class="sw">You're not alone, <em>and you won't be rushed</em></h2>
+    <ul class="list rv" style="margin-top:30px">
+      <li><b>01</b><div><strong>Say so when you book</strong><br><span class="soft">There's a box in the form for exactly this</span></div></li>
+      <li><b>02</b><div><strong>Every step explained first</strong><br><span class="soft">You know what will happen before it happens</span></div></li>
+      <li><b>03</b><div><strong>Numbed before treatment</strong><br><span class="soft">Local anaesthetic for fillings, root canals and extractions</span></div></li>
+      <li><b>04</b><div><strong>Stop any time</strong><br><span class="soft">Raise a hand and he pauses</span></div></li>
+    </ul>
+    <p class="note" style="margin-top:12px">To be confirmed with Dr Singh</p>
+  </div>
+</div></section>
+
+<!-- 40 profile -->
+<section class="band" id="profile"><span class="folio">Page 40<i class="sep"></i>Profile</span><div class="wrap split">
+  <figure class="rv" style="margin:0"><div class="plate wipe" style="aspect-ratio:4/5;max-height:680px"><img src="moment.webp" alt="Dr Anant Pal Singh, left, in a white shirt and turban, with a guest" loading="lazy"></div><figcaption class="cap" style="margin-top:12px">Dr Anant Pal Singh, left</figcaption></figure>
+  <div>
+    <span class="kick">Profile</span>
+    <h2 class="sw">The dentist families <em>keep going back to</em></h2>
+    <p class="quote rv" style="margin:30px 0 12px">"Compassionate, patient and attentive to his patients' needs"</p>
+    <p class="cap rv" style="margin:0 0 30px">Justdial's summary of 515 patient ratings</p>
+    <dl class="facts rv"><div><dt>Clinic</dt><dd>Medicare Clinic, Juhu</dd></div><div><dt>In practice since</dt><dd>1992</dd></div><div><dt>Patient rating</dt><dd>4.8 from 515</dd></div><div><dt>Qualifications</dt><dd>To be confirmed</dd></div></dl>
+    <div class="row rv" style="margin-top:30px"><a class="btn red" href="about.html">Read his story <span class="ar"></span></a><a class="lnk" href="reviews.html">All reviews</a></div>
+  </div>
+</div></section>
+
+<!-- 44 the regulars -->
+<section class="band dark" id="reviews" data-cine><span class="folio">Page 44<i class="sep"></i>The regulars</span><div class="wrap split">
+  <div>
+    <span class="kick">What the regulars say</span>
+    <span class="big48 rv"><span data-n="4.8" data-d="1">4.8</span></span>
+    <p class="cap rv" style="color:#bcb9b2;margin-top:14px;display:flex;align-items:center;flex-wrap:wrap">Out of 5<i class="sep"></i>515 patient ratings on Justdial</p>
+    <p class="quote sw" style="margin-top:30px">"Many have been going to him for years"</p>
+  </div>
+  <figure class="rv" style="margin:0"><div class="plate wipe" style="aspect-ratio:16/11"><img src="smile.webp" alt="A close up of a smile with even white teeth" loading="lazy"></div><figcaption class="cap" style="margin-top:12px;display:flex;align-items:center;color:#bcb9b2">Figure 5<i class="sep"></i>The smile</figcaption></figure>
+</div></section>
+
+<!-- 48 reservations -->
+<section class="band dark book" id="book"><span class="folio">Page 48<i class="sep"></i>Reservations</span><div class="wrap split" style="align-items:start">
+  <div>
+    <span class="kick">Reservations</span>
+    <h2 class="sw">See Dr Singh today, <em>or when it suits you</em></h2>
+    <ul class="list rv" style="margin-top:30px">
+      <li><b>01</b><div><strong>Choose a time</strong><br><span class="soft">Morning, afternoon, evening or late evening</span></div></li>
+      <li><b>02</b><div><strong>Send it on WhatsApp</strong><br><span class="soft">The form writes the message for you</span></div></li>
+      <li><b>03</b><div><strong>Walk in</strong><br><span class="soft">The clinic confirms your slot</span></div></li>
+    </ul>
+  </div>
+  <form class="bk rv" id="bk" novalidate>
+    <div class="r2"><label>Your name<input id="fn" autocomplete="name"></label><label>Phone<input id="fp" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+    <div class="r2"><label>Preferred day<input id="fd" type="date"></label><label>Treatment<select id="fw"><option>Checkup and cleaning</option><option>Tooth pain</option><option>Root canal</option><option>Dentures or implants</option><option>Crowns or whitening</option><option>Not sure yet</option></select></label></div>
+    <div><span class="cap" style="color:#0a0a0a">Preferred time</span><div class="slots" id="slots" role="group" aria-label="Preferred time" style="margin-top:10px"></div></div>
+    <label>Anything Dr Singh should know?<textarea id="fr" placeholder="Pain on the lower left, sensitive to cold, nervous about injections"></textarea></label>
+    <button class="btn red" type="submit">Send request on WhatsApp <span class="ar"></span></button>
+    <div class="out" id="out" role="status"></div>
+  </form>
+</div></section>
+
+<!-- 50 questions -->
+<section class="band qa" id="qa"><span class="folio">Page 50<i class="sep"></i>Q&amp;A</span><div class="wrap qa-card">
+  <div>
+    <span class="kick">Questions patients ask</span>
+    <h2 class="qa-t">Q<em>&amp;</em>A</h2>
+    <p class="soft" style="max-width:340px">Short answers from the clinic<br>Ask Dr Singh about anything else at your visit</p>
+    <a href="faq.html" class="lnk">All questions</a>
+  </div>
+  <div class="acc rv">
+    <details open><summary>How often should I see a dentist?</summary><p>Every six months for most people, or as Dr Singh advises for your teeth and gums.</p></details>
+    <details><summary>Does a root canal hurt?</summary><p>The tooth is numbed first, so most people feel pressure rather than pain. It usually relieves the toothache that brought you in.</p></details>
+    <details><summary>Do you see children?</summary><p>Yes. Families come together, from children to grandparents.</p></details>
+    <details><summary>Will I know what happens before treatment starts?</summary><p>Yes. Dr Singh explains each step and what it involves before he begins.</p></details>
+  </div>
+</div></section>
+
+<!-- 52 where to find him -->
+<section class="band plaster" id="visit"><span class="folio">Page 52<i class="sep"></i>Where to find him</span><div class="wrap split">
+  <div class="mapsk rv" role="img" aria-label="Sketch map of Juhu Church Road, with the clinic near ISKCON Temple and Juhu Bus Depot">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="420" fill="#e9e5dc"/><path d="M0 300 C160 280 300 250 600 180" stroke="#fff" stroke-width="34" fill="none"/><path d="M310 0 C300 140 320 280 300 420" stroke="#fff" stroke-width="26" fill="none"/><path d="M0 120 C180 140 380 90 600 60" stroke="#fff" stroke-width="16" fill="none"/><rect x="350" y="250" width="92" height="58" fill="#d6d1c6"/><rect x="190" y="150" width="80" height="70" fill="#d6d1c6"/><text x="60" y="292" font-size="13" font-weight="600" letter-spacing="2" fill="#5f5d58" font-family="Bricolage Grotesque, sans-serif" transform="rotate(-6 60 292)">JUHU CHURCH ROAD</text><text x="356" y="284" font-size="13" font-weight="600" fill="#3f3d39" font-family="Bricolage Grotesque, sans-serif">ISKCON Temple</text><text x="196" y="190" font-size="13" font-weight="600" fill="#3f3d39" font-family="Bricolage Grotesque, sans-serif">Juhu Bus Depot</text></svg>
+    <div class="pin"><span>Medicare Clinic</span><i></i></div>
+  </div>
+  <div>
+    <span class="kick">Where to find him</span>
+    <h2 class="sw">7, Creado Apartment, <em>Juhu Church Road</em></h2>
+    <p class="lede rv" style="margin-top:22px">Near ISKCON Temple and Juhu Bus Depot, opposite Welcome Medical Store. Juhu, Mumbai 400049. Open daily till 11 PM.</p>
+    <div class="row rv"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Medicare+Clinic+Juhu+Church+Road+Juhu+Mumbai+400049">Get directions <span class="ar"></span></a><a class="lnk" href="contact.html">Hours and contact</a></div>
+  </div>
+</div></section>
+
+<script src="site.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=v=>Math.min(1,Math.max(0,v));
+/* inside a tooth */
+const L=[["Enamel and crown","The hard outer layer you see and chew with. Decay starts here, and so does staining.","Checkups and cleaning, tooth coloured fillings, ceramic crowns and whitening.","checkups-cleaning.html"],
+["Pulp and nerve","The living centre of the tooth, full of nerves and blood vessels. When decay reaches it, it hurts.","Root canal treatment removes the infected pulp and saves the tooth.","root-canal.html"],
+["Gums","The pink tissue that holds teeth in place. Bleeding when you brush is the first warning sign.","Deep cleaning and gum care, plus advice that keeps gums healthy at home.","checkups-cleaning.html"],
+["Roots and bone","What anchors each tooth in the jaw. Lose a tooth, and the bone around it slowly shrinks.","Implants and dentures that replace missing teeth and protect your bite.","implants-dentures.html"]];
+const tabs=document.getElementById('tabs'),lay=document.getElementById('layer'),hs=[...document.querySelectorAll('.hs')];
+const show=i=>{tabs.innerHTML=L.map((l,j)=>`<button type="button" aria-pressed="${j===i}"><b>${j+1}</b>${l[0]}</button>`).join('');tabs.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));hs.forEach((h,j)=>h.setAttribute('aria-pressed',j===i));
+lay.innerHTML=`<span class="kick">Layer ${i+1}</span><h3>${L[i][0]}</h3><p class="lede" style="color:#d2cfc7">${L[i][1]}</p><p style="color:#f3f0e8;font-weight:600">${L[i][2]}</p><a class="btn red" href="${L[i][3]}" style="margin-top:10px">How it's treated <span class="ar"></span></a>`;
+if(lay.animate)lay.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.7,.15,1)'})};
+hs.forEach((h,j)=>h.onclick=()=>show(j));show(0);
+/* before and after */
+const ba=document.getElementById('ba'),r=ba.querySelector('input');r.oninput=()=>ba.style.setProperty('--x',r.value+'%');
+/* hover previews for the list and the contents */
+const pk=document.getElementById('peek'),pi=pk.querySelector('img');
+if(matchMedia('(hover:hover)').matches){
+document.querySelectorAll('#tix a').forEach(a=>{a.addEventListener('pointerenter',()=>{pi.src=a.dataset.img;pk.classList.add('on')});a.addEventListener('pointerleave',()=>pk.classList.remove('on'));a.addEventListener('pointermove',e=>{pk.style.left=(e.clientX+24)+'px';pk.style.top=(e.clientY-100)+'px'})});
+}
+/* say aah: the lips part on a black velvet mouth, the voice wave rises, then it calms */
+const bite=document.getElementById('say'),xs=[...bite.querySelectorAll('.aah .x')],wp=bite.querySelector('.wave path'),stk=bite.querySelector('.stick'),upI=bite.querySelector('.lip.up');
+let bt=0,brl=0,bon=false;
+const bgeo=o=>{const sh=stk.clientHeight,lh=upI.offsetHeight||sh*.2,lw=upI.offsetWidth||innerWidth*.9;const sep=o*(innerWidth<700?.34:.4)*sh;
+bite.style.setProperty('--sep',sep.toFixed(1)+'px');bite.style.setProperty('--ry',(Math.max(0,sep-12)+lh*.42).toFixed(1)+'px');bite.style.setProperty('--rx',(lw*(.36+.3*o)).toFixed(1)+'px')};
+const bupd=()=>{const b=bite.getBoundingClientRect(),tot=bite.offsetHeight-innerHeight;const p=tot>0?clamp(-b.top/tot):1;
+let o=clamp((p-.04)/.6);o=o<.5?2*o*o:1-Math.pow(-2*o+2,2)/2;bt=clamp((p-.3)/.22);brl=clamp((p-.68)/.18);
+bgeo(o);bite.style.setProperty('--t',bt.toFixed(3));bite.style.setProperty('--rl',brl.toFixed(3));
+const n=Math.round(clamp((p-.34)/.32)*xs.length);xs.forEach((x,i)=>x.classList.toggle('on',i<n));bon=b.top<innerHeight&&b.bottom>0};
+const wave=(t,loud,calm)=>{const A=3+28*loud+4*calm,sp=1-.75*calm;let d='';for(let x=0;x<=600;x+=6){const e=Math.sin(Math.PI*x/600);const y=40+e*A*(Math.sin(x*.045+t*7*sp)*.55+Math.sin(x*.11-t*11*sp)*.32*loud+Math.sin(x*.018+t*2.2*sp)*.45);d+=(x?'L':'M')+x+' '+y.toFixed(1)}return d};
+if(reduce){bgeo(1);bite.style.setProperty('--t',1);bite.style.setProperty('--rl',1);wp.setAttribute('d',wave(0,0,1));addEventListener('resize',()=>bgeo(1))}
+else{addEventListener('scroll',bupd,{passive:true});addEventListener('resize',bupd);addEventListener('load',bupd);bupd();const t0=performance.now();const wd=now=>{if(bon)wp.setAttribute('d',wave((now-t0)/1000,bt*(1-brl),brl));requestAnimationFrame(wd)};requestAnimationFrame(wd)}
+/* a smile, assembled: pieces of teeth fly in, the jaws bite three times, then a shine. Animation only, no words */
+const ch=document.getElementById('chomp');
+if(ch){const cwords=[...ch.querySelectorAll('.c-b span')],stg=ch.querySelector('.stage'),ctop=ch.querySelector('.c-top'),cend=ch.querySelector('.c-end');const jaws=ch.querySelector('.jaws'),N=innerWidth<700?8:12;let sd2=11;const rr=()=>{sd2=(sd2*16807)%2147483647;return sd2/2147483647};
+const J=[{el:ch.querySelector('.jaw.up'),src:'teeth-up.webp',w:715,h:166,dir:-1},{el:ch.querySelector('.jaw.lo'),src:'teeth-lo.webp',w:624,h:182,dir:1}];
+J.forEach(j=>{j.sl=[];for(let i=0;i<N;i++){const e=document.createElement('i');e.className='sl';e.style.backgroundImage=`url(${j.src})`;j.el.appendChild(e);
+j.sl.push({el:e,dx:(rr()-.5)*110,dy:j.dir*(28+rr()*55),r:(rr()-.5)*300,k:.35+rr()*1.5,d:Math.abs(i-(N-1)/2)/N*.2+rr()*.06})}});
+let JW=780;const csize=()=>{const sh=stg.clientHeight,pad=innerWidth<700?140:90,avail=sh-pad-ctop.offsetHeight-cend.offsetHeight-80;JW=Math.max(240,Math.min(innerWidth*(innerWidth<700?.94:.86),780,avail/.62));jaws.style.width=JW+'px';jaws.style.height=(JW*.62)+'px';
+J.forEach(j=>{const w=JW*j.w/715,h=w*j.h/j.w;j.el.style.width=w+'px';j.el.style.height=h+'px';j.el.style.setProperty('--m',`url(${j.src})`);
+j.sl.forEach((s,i)=>{const x=Math.round(i*w/N),x2=Math.round((i+1)*w/N);s.el.style.left=x+'px';s.el.style.width=(x2-x+1)+'px';s.el.style.backgroundSize=`${w}px ${h}px`;s.el.style.backgroundPosition=`${-x}px 0`})})};
+const crun=()=>{const r=ch.getBoundingClientRect(),tot=ch.offsetHeight-innerHeight;if(r.bottom<0||r.top>innerHeight)return;const p=tot>0?clamp(-r.top/tot):1;
+J.forEach(j=>{let all=true;j.sl.forEach(s=>{const a=clamp((p-.02-s.d)/.32),q=Math.pow(1-a,3);if(a<1)all=false;s.el.style.transform=`translate3d(${(s.dx*q).toFixed(2)}vw,${(s.dy*q).toFixed(2)}vh,0) rotate(${(s.r*q).toFixed(1)}deg) scale(${(1+(s.k-1)*q).toFixed(3)})`;s.el.style.opacity=clamp(a*2.4).toFixed(3)});j.el.classList.toggle('whole',all)});
+const t=clamp((p-.5)/.34),c=Math.abs(Math.cos(Math.PI*2.5*t)),gO=JW*.13,gC=-JW*.03,gap=p<.5?gO:gC+(gO-gC)*c;
+jaws.style.setProperty('--gap',gap.toFixed(1)+'px');ch.style.setProperty('--fl',(t>0&&t<1?Math.pow(1-c,8):0).toFixed(3));ch.classList.toggle('shine',p>.88);
+ch.style.setProperty('--ct',clamp((p-.04)/.14).toFixed(3));ch.style.setProperty('--cs',clamp((p-.47)/.04).toFixed(3));ch.style.setProperty('--ce',clamp((p-.86)/.1).toFixed(3));const wi=p<.5?-1:t<.4?0:t<.8?1:2;cwords.forEach((w,i)=>w.classList.toggle('on',i===wi))};
+csize();let cw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==cw){cw=innerWidth;csize();crun()}});
+if(reduce){jaws.style.setProperty('--gap',(-JW*.03)+'px');J.forEach(j=>j.el.classList.add('whole'));ch.classList.add('shine');ch.style.setProperty('--ct',1);ch.style.setProperty('--cs',1);ch.style.setProperty('--ce',1);cwords[2].classList.add('on')}else{addEventListener('scroll',crun,{passive:true});crun()}}
+/* breathe: the gloved hand slides in */
+const br=document.getElementById('breathe');
+if(!reduce){const gl=()=>{const b=br.getBoundingClientRect();br.style.setProperty('--g',clamp((innerHeight-b.top)/(innerHeight*.75)).toFixed(3))};addEventListener('scroll',gl,{passive:true});gl()}
+/* barcode */
+let sd=34;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};let x=2,bars='';while(x<122){const w=1+Math.floor(rnd()*3);if(rnd()>.35)bars+=`<rect x="${x}" y="0" width="${w}" height="${rnd()>.85?42:36}" fill="#0a0a0a"/>`;x+=w+1}
+document.getElementById('bars').innerHTML=bars;
+/* the masthead: his full name on one line on every screen, sized to the width */
+const cover=document.getElementById('hero'),mast=cover.querySelector('.mast'),words=[...mast.querySelectorAll('.w')];
+const fitMast=()=>{const W=cover.clientWidth,H=cover.clientHeight;mast.style.setProperty('--ms','100px');
+const need=words.reduce((t,w)=>t+w.offsetWidth,0)+22*(words.length-1);let fs=100*(W*(W<700?.92:.9))/need;fs=Math.max(24,Math.min(fs,H*.2));
+mast.style.setProperty('--ms',fs.toFixed(1)+'px');const top=parseFloat(getComputedStyle(mast).top)||88;cover.style.setProperty('--mb',Math.round(top+fs*1.12+14)+'px')};
+fitMast();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fitMast()}});if(document.fonts)document.fonts.ready.then(fitMast);
+setTimeout(()=>cover.classList.add('on'),150);
+/* the cover as you scroll away: the words drift apart, the portrait steps forward, the lines lift off */
+const star=cover.querySelector('.star'),lines=[...cover.querySelectorAll('.lines,.barcode')];
+window.__coverP=0;
+if(!reduce){const cov=()=>{const p=clamp(scrollY/innerHeight);window.__coverP=p;
+words.forEach((w,i)=>{w.style.transform=`translate3d(${((i-(words.length-1)/2)*p*4).toFixed(2)}vw,${(-p*4).toFixed(2)}vh,0)`});
+mast.style.opacity=(1-p*.75).toFixed(3);
+star.style.transform=`translateX(-50%) translateY(${(p*5).toFixed(2)}vh) scale(${(1+p*.08).toFixed(4)})`;
+lines.forEach((el,i)=>{el.style.transform=`translateY(${-p*(40+i*20)}px)`;el.style.opacity=(1-p*1.6).toFixed(3)})};addEventListener('scroll',cov,{passive:true});cov()}
+}
+</script>
+<script type="module">
+import { halftone, stripes } from './optics.js';
+halftone(document.getElementById('ht'), { fx: 0.5, fy: 0.42, zoom: 1.12, amp: 16, lensR: 0.12, zoomFn: () => (window.__coverP || 0) * 0.6 });
+stripes(document.getElementById('str'));
+</script>
+</body>
+</html>
