@@ -39,6 +39,12 @@ a.cl:hover b{color:var(--green)}
 .cl.rate b{font-size:46px}.cl.rate{font-size:10.5px;line-height:1.35}.cl.issue b{font-size:31px}.cover .row .btn{min-height:48px;padding:0 20px}
 .barcode{right:16px;bottom:22px;padding:7px 9px 6px}.barcode svg{width:84px;height:28px}.barcode span{font-size:9px}
 .cover .veil{background:linear-gradient(180deg,rgba(4,7,5,.86),rgba(4,7,5,.25) 28%,rgba(4,7,5,0) 40%,rgba(4,7,5,0) 55%,rgba(4,7,5,.95) 88%)}}
+.tag{position:absolute;left:0;right:0;top:var(--tt,200px);z-index:4;margin:0;padding:0 16px;display:flex;justify-content:center;font:600 15px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#f3f0e8;white-space:nowrap;text-shadow:0 2px 16px rgba(0,0,0,.95);pointer-events:none}
+.tag>span{display:inline-flex;align-items:center;opacity:0;translate:0 10px;transition:opacity 1s .85s,translate 1.2s var(--ease) .85s}
+.tag .sep{background:var(--green);opacity:1}
+.cover.on .tag>span{opacity:1;translate:0 0}
+@media(max-width:700px){.tag{font-size:9.6px;letter-spacing:.12em}}
+@media(max-width:360px){.tag{font-size:8.6px;letter-spacing:.08em}}
 /* say aah: the mouth opens, the voice wave rises, then it calms */
 .bite{position:relative;height:240vh;background:#fff}
 .bite .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:#fff;color:#f3f0e8}
@@ -155,6 +161,7 @@ a.cl:hover b{color:var(--green)}
   <canvas id="ht" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
   <h1 class="mast" aria-label="Dr Anant Pal Singh"><span class="w" style="--i:0" aria-hidden="true">Dr</span><span class="w" style="--i:1" aria-hidden="true">Anant</span><span class="w" style="--i:2" aria-hidden="true">Pal</span><em class="w" style="--i:3" aria-hidden="true">Singh</em></h1>
+  <p class="tag"><span>General Physician and Surgeon<i class="sep"></i>MBBS (Bom), FAGE</span></p>
   <figure class="star"><img src="doctor.webp" alt="Dr Anant Pal Singh, arms folded, in a light blue shirt and white turban" width="853" height="1150"></figure>
   <div class="lines left">
     <p class="cl issue"><span>Issue 34<i class="sep"></i>December 2026</span><b>The Smile Issue</b></p>
@@ -322,7 +329,7 @@ a.cl:hover b{color:var(--green)}
     <h2 class="sw">The dentist families <em>keep going back to</em></h2>
     <p class="quote rv" style="margin:30px 0 12px">"Compassionate, patient and attentive to his patients' needs"</p>
     <p class="cap rv" style="margin:0 0 30px">Justdial's summary of 515 patient ratings</p>
-    <dl class="facts rv"><div><dt>Clinic</dt><dd>Medicare Clinic, Juhu</dd></div><div><dt>In practice since</dt><dd>1992</dd></div><div><dt>Patient rating</dt><dd>4.8 from 515</dd></div><div><dt>Qualifications</dt><dd>To be confirmed</dd></div></dl>
+    <dl class="facts rv"><div><dt>Qualifications</dt><dd>MBBS (Bom), FAGE</dd></div><div><dt>Practice</dt><dd>General physician and surgeon</dd></div><div><dt>In practice since</dt><dd>1992</dd></div><div><dt>Patient rating</dt><dd>4.8 from 515</dd></div></dl>
     <div class="row rv" style="margin-top:30px"><a class="btn red" href="about.html">Read his story <span class="ar"></span></a><a class="lnk" href="reviews.html">All reviews</a></div>
   </div>
 </div></section>
@@ -383,9 +390,9 @@ a.cl:hover b{color:var(--green)}
   </div>
   <div>
     <span class="kick">Where to find him</span>
-    <h2 class="sw">7, Creado Apartment, <em>Juhu Church Road</em></h2>
-    <p class="lede rv" style="margin-top:22px">Near ISKCON Temple and Juhu Bus Depot, opposite Welcome Medical Store. Juhu, Mumbai 400049. Open daily till 11 PM.</p>
-    <div class="row rv"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Medicare+Clinic+Juhu+Church+Road+Juhu+Mumbai+400049">Get directions <span class="ar"></span></a><a class="lnk" href="contact.html">Hours and contact</a></div>
+    <h2 class="sw">Creado Apartments, <em>Juhu Church Road</em></h2>
+    <p class="lede rv" style="margin-top:22px">Juhu Gaothan #2, Vile Parle (W), Mumbai 400049. Near ISKCON Temple and Juhu Bus Depot, opposite Welcome Medical Store. Open daily till 11 PM.</p>
+    <div class="row rv"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Medicare+Clinic+Creado+Apartments+Juhu+Church+Road+Vile+Parle+West+Mumbai+400049">Get directions <span class="ar"></span></a><a class="lnk" href="contact.html">Hours and contact</a></div>
   </div>
 </div></section>
 
@@ -446,14 +453,14 @@ if(!reduce){const gl=()=>{const b=br.getBoundingClientRect();br.style.setPropert
 let sd=34;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};let x=2,bars='';while(x<122){const w=1+Math.floor(rnd()*3);if(rnd()>.35)bars+=`<rect x="${x}" y="0" width="${w}" height="${rnd()>.85?42:36}" fill="#0a0a0a"/>`;x+=w+1}
 document.getElementById('bars').innerHTML=bars;
 /* the masthead: his full name on one line on every screen, sized to the width */
-const cover=document.getElementById('hero'),mast=cover.querySelector('.mast'),words=[...mast.querySelectorAll('.w')];
+const cover=document.getElementById('hero'),mast=cover.querySelector('.mast'),words=[...mast.querySelectorAll('.w')],tag=cover.querySelector('.tag');
 const fitMast=()=>{const W=cover.clientWidth,H=cover.clientHeight;mast.style.setProperty('--ms','100px');
 const need=words.reduce((t,w)=>t+w.offsetWidth,0)+22*(words.length-1);let fs=100*(W*(W<700?.92:.9))/need;fs=Math.max(24,Math.min(fs,H*.2));
-mast.style.setProperty('--ms',fs.toFixed(1)+'px');const top=parseFloat(getComputedStyle(mast).top)||88;cover.style.setProperty('--mb',Math.round(top+fs*1.12+14)+'px')};
+mast.style.setProperty('--ms',fs.toFixed(1)+'px');const top=parseFloat(getComputedStyle(mast).top)||88;const tt=top+fs*1.06+(W<700?4:8);cover.style.setProperty('--tt',Math.round(tt)+'px');cover.style.setProperty('--mb',Math.round(tt+(tag?tag.offsetHeight:0)+(W<700?12:18))+'px')};
 fitMast();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fitMast()}});if(document.fonts)document.fonts.ready.then(fitMast);
 setTimeout(()=>cover.classList.add('on'),150);
 /* the cover as you scroll away: the words drift apart, the portrait steps forward, the lines lift off */
-const star=cover.querySelector('.star'),lines=[...cover.querySelectorAll('.lines,.barcode')];
+const star=cover.querySelector('.star'),lines=[...cover.querySelectorAll('.lines,.barcode,.tag')];
 window.__coverP=0;
 if(!reduce){const cov=()=>{const p=clamp(scrollY/innerHeight);window.__coverP=p;
 words.forEach((w,i)=>{w.style.transform=`translate3d(${((i-(words.length-1)/2)*p*4).toFixed(2)}vw,${(-p*4).toFixed(2)}vh,0)`});

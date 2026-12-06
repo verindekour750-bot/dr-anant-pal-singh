@@ -14,16 +14,16 @@ document.body.insertAdjacentHTML('afterbegin',`
 <ul>${links.map(l=>`<li><a href="${l[0]}"${l[2]===page?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul></nav>
 <div id="menu" role="dialog" aria-label="Menu" hidden><button class="mbtn x" id="mx"><span>Close</span></button>
 <div>${links.concat([['treatments-a-z.html','All treatments','az'],['book.html','Book a visit','book'],['faq.html','Questions','faq']]).map((l,i)=>`<a class="m" href="${l[0]}" style="transition-delay:${.15+i*.05}s"><small>${String(i+1).padStart(2,'0')}</small>${l[1]}</a>`).join('')}</div>
-<div class="side"><p class="cap" style="color:#3ddc84">The Smile Issue<i class="sep"></i>Issue 34</p><p style="margin:0 0 14px">Medicare Clinic, 7 Creado Apartment, Juhu Church Road, Juhu, Mumbai 400049</p><p style="margin:0">Open daily till 11 PM</p><a class="btn red" href="book.html" style="margin-top:26px">Book a visit</a></div></div>`);
+<div class="side"><p class="cap" style="color:#3ddc84">The Smile Issue<i class="sep"></i>Issue 34</p><p style="margin:0 0 6px;font-weight:600">General Physician and Surgeon<br>MBBS (Bom), FAGE</p><p style="margin:0 0 14px">Medicare Clinic, Creado Apartments, Juhu Gaothan #2, Juhu Church Road, Vile Parle (W), Mumbai 400049</p><p style="margin:0">Open daily till 11 PM</p><a class="btn red" href="book.html" style="margin-top:26px">Book a visit</a></div></div>`);
 
 document.body.insertAdjacentHTML('beforeend',`
 <footer class="ft"><div class="ft-top"><p class="big">Dr Anant Pal <em>Singh</em></p><div class="sig" role="img" aria-label="Signature of Dr Anant Pal Singh"><svg viewBox="0 0 560 170" aria-hidden="true"><text x="16" y="104">Anant Pal Singh</text><path d="M44 134 C160 118 310 110 530 124"/></svg></div></div>
 <div class="cols">
-<div><b>Medicare Clinic</b>7, Creado Apartment, Juhu Church Road, Juhu, Mumbai 400049<br>Near ISKCON Temple and Juhu Bus Depot</div>
+<div><b>Medicare Clinic</b>Creado Apartments, Juhu Gaothan #2<br>Juhu Church Road, Vile Parle (W)<br>Mumbai 400049<br><br>Near ISKCON Temple and Juhu Bus Depot</div>
 <div><b>Pages</b>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="faq.html">Questions</a></div>
 <div><b>Treatments</b>${svc.map(s=>`<a href="${s[0]}">${s[1]}</a>`).join('')}<a href="book.html">Book a consultation</a></div>
 <div><b>Hours</b>Open daily, till 11 PM<br><br><span style="color:#a3a09a;font-size:14px">General information only, not a substitute for a consultation<br>In a medical emergency, call 112</span></div>
-</div><p class="legal">© 2026 Dr Anant Pal Singh<i class="sep"></i>Medicare Clinic Juhu<i class="sep"></i>The Smile Issue</p></footer>
+</div><p class="legal">© 2026 Dr Anant Pal Singh<i class="sep"></i>MBBS (Bom), FAGE<i class="sep"></i>Medicare Clinic Juhu<i class="sep"></i>The Smile Issue</p></footer>
 <nav class="dock" aria-label="Quick actions"><a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6C10.6 20.1 3.9 13.4 3.4 5.2A1.6 1.6 0 0 1 5 3.5z"/></svg>Call</a><a href="book.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.5z"/></svg>WhatsApp</a><a class="r" href="book.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.2c-2.6 0-4.5 1.9-4.5 4.6 0 2.5 1.1 3.8 1.7 6.5.6 2.6.9 6.5 2.6 6.5 1.6 0 1.6-4.6 4.2-4.6s2.6 4.6 4.2 4.6c1.7 0 2-3.9 2.6-6.5.6-2.7 1.7-4 1.7-6.5 0-2.7-1.9-4.6-4.5-4.6-1.6 0-2.4.8-4 .8s-2.4-.8-4-.8z"/></svg>Book</a></nav>`);
 
 /* menu */
